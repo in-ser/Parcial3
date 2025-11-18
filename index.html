@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venta de Boletos - Eventos Panamá</title>
+    <link rel="stylesheet" href="css/estilos.css">
+      <link rel="icon" href="img/logo.avif">
+</head>
+<body>
+
+    <header class="encabezado">
+        <div class="contenedor-encabezado">
+            <div class="logo-seccion">
+                <svg class="icono-boleto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="5" width="18" height="14" rx="2"/>
+                    <path d="M7 12h0M17 12h0"/>
+                </svg>
+                <h1 class="titulo-principal">Eventos Panamá</h1>
+            </div>
+            <h2 class="subtitulo-evento">Concierto - Estadio Roberto Durán</h2>
+        </div>
+    </header>
+
+    <main class="contenedor-principal">
+        <section class="seccion-formulario">
+            <div class="tarjeta formulario">
+                <div class="encabezado-tarjeta">
+                    <h2 class="titulo-seccion"> Registrar Venta</h2>
+                    <p class="descripcion-seccion">Seleccione categoría y cantidad</p>
+                </div>
+
+                <form id="formulario-venta" autocomplete="off" class="formulario-contenido">
+                    <div class="grupo-campo">
+                        <label for="categoria" class="etiqueta">Categoría de Boleto</label>
+                        <div class="contenedor-entrada">
+                            <select id="categoria" name="categoria" required>
+                                <option value="">Seleccione una categoría</option>
+                                <option value="vip">Puestos VIP - $50.00</option>
+                                <option value="butaca">Puestos Butacas - $30.00</option>
+                                <option value="general">Puestos Generales - $15.00</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grupo-campo">
+                        <label for="cantidad" class="etiqueta">Cantidad de Boletos</label>
+                        <div class="contenedor-entrada">
+                            <input type="text" id="cantidad" name="cantidad" oninput="this.value = this.value.replace(/[^0-9]/g, '')" min="1" maxlength="8" placeholder="Ej: 5" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="btn-registrar" class="boton-primario">
+                        <span>✓ Registrar Venta</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <section class="seccion-resumen">
+            <div class="tarjeta resumen">
+                <div class="encabezado-tarjeta">
+                    <h2 class="titulo-seccion">Resumen del ticket</h2>
+                    <p class="descripcion-seccion">datos generales del ticket</p>
+                </div>
+
+                <div id="resumen-ventas" class="contenido-resumen">
+                    <!-- Lo llena automaticamente el js -->
+                </div>
+
+                <div class="grupo-botones">
+                    <button type="button" id="btn-imprimir" class="boton-secundario">
+                        <span>Imprimir Ticket</span>
+                    </button>
+                    <button type="button" id="btn-limpiar" class="boton-secundario">
+                        <span>Limpiar Datos</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- footer -->
+    <footer class="pie-pagina">
+        <div class="contenedor-footer">
+            <p class="texto-footer">&copy; 2025 Eventos Panamá. Todos los derechos reservados.</p>
+            <p class="texto-footer-secundario">Sistema de Venta de Boletos</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
